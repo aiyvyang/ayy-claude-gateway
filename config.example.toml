@@ -1,0 +1,47 @@
+[credentials]
+gateway_api_key = ""
+upstream_api_key = ""
+
+[server]
+bind = "127.0.0.1"
+port = 8000
+require_client_key = true
+allow_loopback_any_key = true
+
+[upstream]
+id = "default"
+name = "Default OpenAI Chat"
+protocol = "openai_chat"
+base_url = "http://127.0.0.1:59999/v1"
+default_model = "gpt-4o-mini"
+models = []
+enabled = true
+timeout_seconds = 180
+verify_tls = true
+
+[[upstreams]]
+id = "anthropic-relay"
+name = "Anthropic relay"
+protocol = "anthropic_messages"
+base_url = "https://api.anthropic.com/v1"
+default_model = "claude-sonnet-4-6"
+models = ["claude-sonnet-4-6"]
+enabled = false
+timeout_seconds = 180
+verify_tls = true
+
+[routes]
+# [routes."claude-sonnet-4-6"]
+# upstream = "anthropic-relay"
+# model = "claude-sonnet-4-6"
+
+[runtime]
+light_mode = true
+auto_start = true
+close_behavior = "tray"
+log_level = "warn"
+server_side_auto_mode_checks = false
+
+[models]
+"claude-sonnet-4-6" = "gpt-4o-mini"
+
